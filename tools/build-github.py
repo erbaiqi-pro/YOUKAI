@@ -21,7 +21,7 @@ IGNORE = shutil.ignore_patterns('node_modules', '__pycache__', '.DS_Store', 'Thu
                                '执行报告', 'install-state.json')
 PUBLIC_README = '''# YOUKAI @@VERSION@@ 正式版
 
-作者：二百七。面向 Adobe Illustrator 的脚本工具箱，内置 26 个工具，提供简明说明、CSV 模板及批处理。
+作者：二百七。面向 Adobe Illustrator 的脚本工具箱，内置 @@SCRIPTS@@ 个工具，提供简明说明、CSV 模板及批处理。
 
 [下载安装包](https://github.com/erbaiqi-pro/YOUKAI/releases/latest) · [作者网站](https://erbaiqi.pages.dev/)
 
@@ -33,7 +33,7 @@ PUBLIC_README = '''# YOUKAI @@VERSION@@ 正式版
 
 先用“集体注释”生成对象注释，再手填 CSV，通过“按注释批量修改”移动对象、改专色 T 值、改普通 CMYK 色值或删除。批处理跳过 link／links 文件夹；打包收集链接素材的功能保持原样。
 
-“导出PDF”已从内置工具中移除。当前不调整分类，其余工具代码原样保留。9 个已验收内置脚本采用固定 SHA256 校验；被移除的 PDF 脚本只保留历史校验记录。
+“保持中立”按对象注释定位段落、印刷说明和底部 Logo，支持在批处理中按段落末行位置重新居中。9 个已验收内置脚本采用固定 SHA256 校验。
 
 ## 自愿更新
 
@@ -41,9 +41,9 @@ PUBLIC_README = '''# YOUKAI @@VERSION@@ 正式版
 
 - 1.0.x 的脚本更新：仅更新内置脚本、说明、模板和版本清单，保留路径设置、个人 CSV、自定义脚本和插件程序。
 - 1.1.0、2.0.0 等大版本或需要新版插件程序的更新：显示官网下载入口，不在面板里替换程序。
-- 测试版首次升级到此正式版：一次性同步升级更新器，保留现有路径设置；以后按上述规则更新。
+- 旧测试版可先升级到 1.0.0 正式版，迁移至第 2 代更新器。
 
-对外版本为 **1.0.0 正式版**。为使数字更大的旧测试版也能识别更新，本次内部更新编号和 GitHub 标签为 **1.0.3 / v1.0.3**。历史测试标签不覆盖、不改写。
+当前产品版本为 **@@VERSION@@**，内部更新编号和 GitHub 标签为 **@@UPDATE@@ / v@@UPDATE@@**。
 
 完整步骤与维护规则见 [联网更新](docs/联网更新.md)。
 
@@ -129,7 +129,10 @@ def prepare_source():
         shutil.copy2(ROOT / 'tools' / name, staging / 'tools' / name)
     release = json.loads((ROOT / 'com.youkai.toolbox/release.json').read_text(encoding='utf-8'))
     version = release.get('productVersion', release['version'])
-    (staging / 'README.md').write_text(PUBLIC_README.replace('@@VERSION@@', version), encoding='utf-8')
+    readme = (PUBLIC_README.replace('@@VERSION@@', version)
+              .replace('@@UPDATE@@', release['version'])
+              .replace('@@SCRIPTS@@', str(release['scriptCount'])))
+    (staging / 'README.md').write_text(readme, encoding='utf-8')
     subprocess.run([sys.executable, str(ROOT / 'tools/check-public-privacy.py'), '--root', str(staging),
                     '--report', str(INTERNAL / '构建记录' / '公开源码隐私检查.json')],
                    cwd=str(ROOT), check=True, stdout=subprocess.PIPE)

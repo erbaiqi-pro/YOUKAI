@@ -86,7 +86,7 @@ def main():
     exe.unlink()  # Only the known, verified compiler output; never remove a directory tree.
     intro = (f'YOUKAI {version} · 正式版\n作者：二百七\n'
              f'内置 {script_count} 个脚本。\n\n'
-             '包含集体注释、按注释批量修改，已移除导出PDF。\n'
+             '包含集体注释、按注释批量修改和保持中立。\n'
              '小更新仅替换脚本及配套文件，保留路径设置；大版本请前往官网下载完整安装包。\n\n'
              '1. 保存工作，完全退出 Illustrator、Photoshop 和 InDesign。\n'
              f'2. 双击 {exe_name}，选择安装语言，允许旧版清理授权。\n'
@@ -95,7 +95,7 @@ def main():
              '安装会先备份并清理旧版，再安装新版。外部 CSV 保留。\n'
              '旧版及自定义脚本备份：%LOCALAPPDATA%\\YOUKAI\\backups\n'
              '源码与版本下载：https://github.com/erbaiqi-pro/YOUKAI\n'
-             '测试版用户可从面板的 NEW 标识自愿升级；此首次升级同步更新更新器。\n')
+             '1.0.0 正式版用户可从面板的 NEW 标识更新脚本。\n')
     (delivery / '安装说明.txt').write_text(intro, encoding='utf-8-sig')
     record = dict(name='YOUKAI', version=version, update_version=release['version'], author='二百七', channel=release['channel'],
                   script_count=script_count,

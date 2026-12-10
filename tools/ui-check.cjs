@@ -61,7 +61,7 @@ function walk(d){return fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDi
  assert.equal(await page.getByText('战队色修改', {exact:true}).count(),0);
  const shots=path.join(root,'项目资料/验证记录/界面截图');fs.mkdirSync(shots,{recursive:true});
  const csvNames=fs.readdirSync(path.join(ext,'assets/templates')).filter(n=>n.endsWith('.csv')).map(n=>n.replace(/csv$/,'jsx'));
- for(const name of [...new Set(['模板批量换图.jsx','分层导出.jsx','文档净化转曲.jsx','刀线尺寸标注.jsx','链接按文件夹命名.jsx','文本按空格拆分.jsx','文字跟随排版.jsx','集体注释.jsx',...csvNames])]) {
+ for(const name of [...new Set(['模板批量换图.jsx','分层导出.jsx','文档净化转曲.jsx','刀线尺寸标注.jsx','链接按文件夹命名.jsx','文本按空格拆分.jsx','文字跟随排版.jsx','集体注释.jsx','保持中立.jsx',...csvNames])]) {
    await page.locator('.doc-btn').filter({hasText:'说明'}).evaluateAll((buttons,name)=>buttons.find(b=>b.dataset.name===name).click(),name);
    await page.waitForFunction(()=>document.querySelector('#docModal').classList.contains('open'));
    assert.match(await page.locator('#docContent').textContent(),/用途/);

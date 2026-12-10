@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "YOUKAI",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "files": [
     {
       "path": "CSXS/manifest.xml",
@@ -135,8 +135,8 @@
     },
     {
       "path": "release.json",
-      "size": 651,
-      "sha256": "8ec82a8dd534a7571fd0af9d347bb634607d0a8bd34f218c71f6882130cf7b14"
+      "size": 431,
+      "sha256": "3bb0dc70fb64591e0d6a06d8fdb203d16850eb2c56268d327bc6a362ff91261b"
     },
     {
       "path": "scripts/main.jsx",
@@ -162,6 +162,16 @@
       "path": "user_scripts/一键扩缩.md",
       "size": 644,
       "sha256": "42131bace3c995d35a867ecee54668b3da900c16f7d667e18962625a7ae6ac16"
+    },
+    {
+      "path": "user_scripts/保持中立.jsx",
+      "size": 7244,
+      "sha256": "e35084fbc66aee2c0ebbcf3e11368e6ae1d4a761f167f8e4d249c651b266c674"
+    },
+    {
+      "path": "user_scripts/保持中立.md",
+      "size": 707,
+      "sha256": "dbf58be099e96cac6d35b39cf82daa300e3684f2b44f513f2de81ea044c2cb23"
     },
     {
       "path": "user_scripts/修改白墨颜色.jsx",
